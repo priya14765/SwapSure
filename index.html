@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SwapSure</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>SwapSure</h1>
+    <p>Return medicines before the deadline</p>
+  </header>
+
+  <nav>
+    <button data-tab="dashboard" class="active">Dashboard</button>
+    <button data-tab="expiry">Stock</button>
+    <button data-tab="returns">Returns</button>
+    <button data-tab="batches">Add batch</button>
+    <button data-tab="suppliers">Suppliers</button>
+    <button data-tab="data">Import / Data</button>
+  </nav>
+
+  <p id="notice" role="status" hidden></p>
+  <p id="testBanner" hidden></p>
+
+  <main>
+    <section id="dashboard">
+      <div id="welcome" class="card welcome">
+        <h2>Welcome to SwapSure</h2>
+        <p>Add a supplier and your batches, import a CSV, or try the sample data.</p>
+        <button class="primary" id="welcomeSample">Load SAMPLE data</button>
+      </div>
+      <div id="totals" class="totals"></div>
+      <div class="grid">
+        <div class="card"><h2>Next return deadlines</h2><div id="nextList"></div></div>
+        <div class="card"><h2>Batches by status</h2><div id="statusBars"></div></div>
+        <div class="card"><h2>Open stock value by supplier</h2><div id="supplierBars"></div></div>
+      </div>
+    </section>
+
+    <section id="expiry" hidden>
+      <div class="filters">
+        <label>Search <input id="search" type="search" placeholder="Medicine, batch or supplier"></label>
+        <label>Status <select id="statusFilter">
+          <option value="">All</option><option value="urgent">Urgent</option><option value="plan">Plan return</option>
+          <option value="monitor">Monitor</option><option value="missed">Return window missed</option><option value="expired">Expired</option>
+        </select></label>
+      </div>
+      <div id="expiryList" class="grid"></div>
+    </section>
+
+    <section id="returns" hidden>
+      <div id="returnList"></div>
+      <h2>Returned history</h2>
+      <div id="historyList" class="grid"></div>
+    </section>
+
+    <section id="batches" hidden>
+      <details id="invoiceBox">
+        <summary>Add from an invoice photo (optional)</summary>
+        <p class="muted">Needs the local server (see README). The photo is sent to Anthropic for reading. Nothing is saved until you confirm.</p>
+        <input type="file" id="invoiceFile" accept="image/jpeg,image/png,image/webp">
+        <div id="invoiceReview"></div>
+      </details>
+
+      <form id="batchForm" novalidate>
+        <h2>Add batch</h2>
+        <input type="hidden" name="id">
+        <label>Medicine name <input name="name"></label>
+        <label>Batch number <input name="batchNo"></label>
+        <label>Expiry date <input name="expiry" type="date"></label>
+        <label>Quantity <input name="qty" type="number" min="1" step="1" inputmode="numeric"></label>
+        <label>Unit cost (₹) <input name="cost" type="number" min="0" step="0.01" inputmode="decimal"></label>
+        <label>Supplier <select name="supplierId"></select></label>
+        <div class="row">
+          <button type="submit" class="primary">Save batch</button>
+          <button type="reset">Clear</button>
+        </div>
+      </form>
+      <div id="batchList" class="grid"></div>
+    </section>
+
+    <section id="suppliers" hidden>
+      <form id="supplierForm" novalidate>
+        <h2>Add supplier</h2>
+        <input type="hidden" name="id">
+        <label>Supplier name <input name="name"></label>
+        <label>Return window (days before expiry) <input name="windowDays" type="number" min="0" step="1" inputmode="numeric"></label>
+        <div class="row">
+          <button type="submit" class="primary">Save supplier</button>
+          <button type="reset">Clear</button>
+        </div>
+      </form>
+      <div id="supplierList" class="grid"></div>
+      <button id="sampleBtn">Load SAMPLE data</button>
+    </section>
+
+    <section id="data" hidden>
+      <div class="card">
+        <h2>Import batches from CSV</h2>
+        <p class="muted">Columns: Medicine, Batch, Expiry (YYYY-MM-DD or DD-MM-YYYY), Quantity, Unit cost, Supplier, Return window. A new supplier is created from the last two columns.</p>
+        <input type="file" id="csvFile" accept=".csv,text/csv">
+        <div id="importResult"></div>
+      </div>
+      <div class="card">
+        <h2>Backup</h2>
+        <div class="row"><button id="backupBtn">Download backup</button></div>
+        <label>Restore a backup (replaces current data) <input type="file" id="restoreFile" accept=".json,application/json"></label>
+      </div>
+      <div class="card">
+        <h2>Test date</h2>
+        <p class="muted">For validation only. The app calculates as if today were this date.</p>
+        <label>Date <input type="date" id="testDate"></label>
+        <button id="testClear">Use real date</button>
+      </div>
+      <div class="card">
+        <h2>Reset</h2>
+        <button id="resetBtn" class="danger">Delete all data</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="logic.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

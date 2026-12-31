@@ -1,0 +1,15 @@
+Medicine,Batch,Expiry,Quantity,Unit cost,Supplier,Return window
+Paracetamol 500,P101,2027-03-31,100,1.5,Chennai Pharma,90
+Amoxicillin 250,A202,2027-04-15,60,6,Chennai Pharma,90
+Azithromycin 500,Z303,2027-04-16,30,20,Chennai Pharma,90
+Cetirizine 10,C404,2027-03-31,200,2,Apex Distributors,30
+Pantoprazole 40,PN505,2027-04-01,50,8,Apex Distributors,30
+Metformin 500,M606,2027-07-19,120,2.5,Apex Distributors,30
+Ibuprofen 400,I707,2027-03-30,80,3,Chennai Pharma,90
+ORS Sachet,O808,2026-12-31,30,18,Apex Distributors,30
+Cough Syrup,CS909,2026-12-30,10,75,Apex Distributors,30
+Bad Qty,B1,2027-06-30,0,5,Chennai Pharma,90
+Bad Cost,B2,2027-06-30,5,-2,Chennai Pharma,90
+Bad Date,B3,2027-02-30,5,2,Chennai Pharma,90
+No Batch,,2027-06-30,5,2,Chennai Pharma,90
+Paracetamol 500,P101,2027-03-31,10,1.5,Chennai Pharma,90
